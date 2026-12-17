@@ -1,38 +1,360 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuri 的美丽页面</title>
+<style>
+  /* ===== 全局基础 ===== */
+  :root {
+    --primary: #6c5ce7;
+    --primary-2: #a29bfe;
+    --accent: #00cec9;
+    --pink: #fd79a8;
+    --text: #2d3436;
+    --text-light: #636e72;
+    --bg: #f7f7ff;
+    --card: #ffffff;
+    --radius: 18px;
+    --shadow: 0 12px 32px rgba(108, 92, 231, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    /* 柔和的渐变光斑背景 */
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(108, 92, 231, 0.16), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(0, 206, 201, 0.16), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(253, 121, 168, 0.12), transparent 50%);
+    min-height: 100vh;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 20px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 680px;
+  }
+
+  /* ===== 顶部 Hero ===== */
+  .hero {
+    text-align: center;
+    padding: 40px 24px 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    color: #fff;
+    font-size: 13px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: 56px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--primary), var(--pink), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+  }
+
+  .hero p {
+    color: var(--text-light);
+    font-size: 17px;
+    margin-top: 12px;
+  }
+
+  /* ===== 卡片 ===== */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 30px;
+    margin-bottom: 22px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeUp 0.8s ease both;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 44px rgba(108, 92, 231, 0.18);
+  }
+
+  .card h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card h2::before {
+    content: "";
+    width: 5px;
+    height: 22px;
+    background: linear-gradient(var(--primary), var(--pink));
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  /* ===== 无序列表美化 ===== */
+  ul.feature-list {
+    list-style: none;
+  }
+  ul.feature-list li {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #faf9ff;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+  ul.feature-list li:hover {
+    background: #efeaff;
+    transform: translateX(6px);
+  }
+  ul.feature-list li::before {
+    content: "✦";
+    color: var(--primary);
+    font-size: 18px;
+  }
+
+  /* ===== 留言区 ===== */
+  .message-row {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 16px;
+    border: 2px solid #e8e6f5;
+    border-radius: 14px;
+    font-size: 15px;
+    font-family: inherit;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.12);
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: inherit;
+    padding: 12px 26px;
+    border-radius: 12px;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  button:active { transform: scale(0.96); }
+
+  .btn-primary {
+    background: linear-gradient(90deg, var(--primary), var(--primary-2));
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(108, 92, 231, 0.35);
+  }
+  .btn-primary:hover { box-shadow: 0 8px 24px rgba(108, 92, 231, 0.45); }
+
+  .btn-fav {
+    background: #fff;
+    color: var(--pink);
+    border: 2px solid var(--pink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-fav:hover { background: #fff0f6; }
+  .btn-fav.active {
+    background: var(--pink);
+    color: #fff;
+  }
+
+  /* ===== 提交记录（Yuri Code） ===== */
+  .commit-list {
+    list-style: none;
+  }
+  .commit-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px dashed #eee;
+  }
+  .commit-list li:last-child { border-bottom: none; }
+  .commit-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .commit-dot.green { background: #2ecc71; box-shadow: 0 0 8px rgba(46, 204, 113, 0.6); }
+  .commit-dot.blue { background: var(--accent); box-shadow: 0 0 8px rgba(0, 206, 201, 0.6); }
+  .commit-msg { flex: 1; }
+  .commit-tag {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #f0edff;
+    color: var(--primary);
+  }
+
+  /* ===== 页脚 ===== */
+  footer {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 13px;
+    padding: 20px 0 8px;
+  }
+
+  /* ===== Toast 提示 ===== */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%) translateY(20px);
+    background: #2d3436;
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ===== 动画 ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 让各卡片依次出现 */
+  .card:nth-child(1) { animation-delay: 0.15s; }
+  .card:nth-child(2) { animation-delay: 0.3s; }
+  .card:nth-child(3) { animation-delay: 0.45s; }
+</style>
 </head>
-
 <body>
-<H1>hello world</H1>
-<li>
-  无序列表项
-</li>
-<h2>这是一个二级标题
-</h2>
-<button type="button">点击我</button>
-<textarea name="" id="" placeholder="留言"></textarea>
-<button type="button">收藏</button>
-<script>
-  function deleteMessage(){
-    alert('删除成功')
-  }
+  <div class="page">
 
-  function allertMessage(){
-    alert('syh是傻福')
-  }
-</script>
+    <!-- 顶部标题 -->
+    <header class="hero">
+      <span class="badge">✨ 我的主页</span>
+      <h1>Hello World!</h1>
+      <p>欢迎来到 Yuri 的第一个页面 👋</p>
+    </header>
 
+    <!-- 无序列表 -->
+    <section class="card">
+      <h2>关于这个页面</h2>
+      <ul class="feature-list">
+        <li>无序列表项一：这里可以放你的介绍</li>
+        <li>无序列表项二：学习 HTML / CSS / JS</li>
+        <li>无序列表项三：持续进步，每天进步一点点</li>
+      </ul>
+    </section>
 
+    <!-- 留言区 -->
+    <section class="card">
+      <h2>给我留言</h2>
+      <div class="message-row">
+        <textarea id="message" placeholder="留言"></textarea>
+        <div class="btn-row">
+          <button class="btn-primary" type="button" onclick="submitMessage()">点击我</button>
+          <button class="btn-fav" type="button" id="favBtn" onclick="toggleFav()">♡ 收藏</button>
+        </div>
+      </div>
+    </section>
 
+    <!-- Yuri 的提交记录 -->
+    <section class="card">
+      <h2>Yuri Code</h2>
+      <ul class="commit-list">
+        <li>
+          <span class="commit-dot green"></span>
+          <span class="commit-msg">Yuri 的第一次提交</span>
+          <span class="commit-tag">提交</span>
+        </li>
+        <li>
+          <span class="commit-dot blue"></span>
+          <span class="commit-msg">管理员同意 PR</span>
+          <span class="commit-tag">合并</span>
+        </li>
+      </ul>
+    </section>
 
-<!-- Yuri Code -->
-<p>Yuri的第一次提交</p>
-<p>管理员同意PR</p>
+    <footer>Made with 💜 by Yuri</footer>
+  </div>
+
+  <!-- Toast 提示容器 -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // 提示条：代替生硬的 alert，体验更好
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // 点击「点击我」：提交留言
+    function submitMessage() {
+      const box = document.getElementById('message');
+      const msg = box.value.trim();
+      if (!msg) {
+        showToast('留言不能为空哦～');
+        return;
+      }
+      showToast('留言发送成功：' + msg);
+      box.value = ''; // 清空输入框
+    }
+
+    // 收藏按钮：切换状态
+    function toggleFav() {
+      const btn = document.getElementById('favBtn');
+      const isActive = btn.classList.toggle('active');
+      btn.innerHTML = isActive ? '♥ 已收藏' : '♡ 收藏';
+      showToast(isActive ? '已收藏 💜' : '已取消收藏');
+    }
+
+    // 保留你原来的两个函数（这里依然可以调用）
+    function deleteMessage() {
+      showToast('删除成功');
+    }
+    function allertMessage() {
+      showToast('syh 是傻福 😄');
+    }
+  </script>
 </body>
-
 </html>
